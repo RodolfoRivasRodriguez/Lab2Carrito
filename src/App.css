@@ -1,0 +1,48 @@
+.app-shell {
+  position: relative;
+  overflow-x: hidden;
+}
+
+.app-shell::before,
+.app-shell::after {
+  content: "";
+  position: fixed;
+  width: 340px;
+  height: 340px;
+  border-radius: 9999px;
+  filter: blur(42px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.app-shell::before {
+  top: -120px;
+  left: -100px;
+  background: rgba(99, 102, 241, 0.2);
+}
+
+.app-shell::after {
+  bottom: -150px;
+  right: -120px;
+  background: rgba(34, 197, 94, 0.16);
+}
+
+.app-layer {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-enter {
+  animation: fadeSlideIn 0.5s ease-out;
+}
